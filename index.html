@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FD Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.calculator{
+    width:400px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:30px;
+    color:white;
+    box-shadow:0 8px 32px rgba(0,0,0,0.25);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    letter-spacing:2px;
+}
+
+.input-section{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+input[type="range"]{
+    width:100%;
+    cursor:pointer;
+}
+
+.value{
+    display:block;
+    margin-top:5px;
+    color:#ffd700;
+    font-weight:bold;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(to right,#00c6ff,#0072ff);
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 5px 15px rgba(0,114,255,0.5);
+}
+
+.result-section{
+    margin-top:25px;
+    padding:15px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.1);
+}
+
+.result-section p{
+    display:flex;
+    justify-content:space-between;
+    margin:10px 0;
+    font-size:15px;
+}
+
+.result-section span{
+    color:#00ff95;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <h1>FD CALCULATOR</h1>
+
+    <div class="input-section">
+        <label>Total Investment</label>
+        <input type="range" id="investment" min="1000" max="1000000" step="1000"
+        value="100000" oninput="inv.textContent=Number(this.value).toLocaleString()">
+        <span class="value">₹ <span id="inv">100000</span></span>
+    </div>
+
+    <div class="input-section">
+        <label>Interest Rate (%)</label>
+        <input type="range" id="interest-rate" min="1" max="18" step="0.1"
+        value="7.5" oninput="intr.textContent=this.value">
+        <span class="value"><span id="intr">7.5</span>%</span>
+    </div>
+
+    <div class="input-section">
+        <label>Time Period (Years)</label>
+        <input type="range" id="time-period" min="1" max="65" step="1"
+        value="5" oninput="tim.textContent=this.value">
+        <span class="value"><span id="tim">5</span> Years</span>
+    </div>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result-section">
+        <p>
+            <span>Invested Amount</span>
+            <span id="investment-result">₹0</span>
+        </p>
+
+        <p>
+            <span>Estimated Returns</span>
+            <span id="interest-result">₹0</span>
+        </p>
+
+        <p>
+            <span>Total Amount</span>
+            <span id="total-result">₹0</span>
+        </p>
+    </div>
+</div>
+
+<script>
+function calculate() {
+
+    let principal = parseFloat(document.getElementById("investment").value);
+    let rate = parseFloat(document.getElementById("interest-rate").value);
+    let years = parseFloat(document.getElementById("time-period").value);
+
+    let amount = principal * Math.pow((1 + rate / 100), years);
+    let interest = amount - principal;
+
+    document.getElementById("investment-result").textContent =
+        "₹" + principal.toLocaleString();
+
+    document.getElementById("interest-result").textContent =
+        "₹" + Math.round(interest).toLocaleString();
+
+    document.getElementById("total-result").textContent =
+        "₹" + Math.round(amount).toLocaleString();
+}
+</script>
+
+</body>
+</html>
